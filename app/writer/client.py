@@ -113,37 +113,40 @@ def _build_timeout() -> httpx.Timeout:
     return httpx.Timeout(connect=connect, read=read, write=read, pool=connect)
 
 
-async def generate_completion(prompt: str) -> str:
-    """Send `prompt` to the Vilao gateway and return the assembled model output.
-
-    Uses httpx.AsyncClient to perform a POST request to Vilao's responses endpoint.
-    No automatic retry: exactly one attempt per call, per the approved Retry
-    Policy.
-    """
+async def generate_completion(
+    prompt: str,
+    provider: str | None = None,
+    model: str | None = None,
+) -> str:
+    """Send `prompt` to the selected provider and return the assembled model output."""
     import os
 
-    # Resolve provider dynamically (auto-detect based on env for backwards compatibility in unit tests)
-    provider = LLM_PROVIDER
-    if not os.getenv("LLM_PROVIDER"):
-        if GEMINI_API_KEY and not VILAO_API_KEY:
-            provider = "google"
-        else:
-            provider = "vilao"
+    # Resolve provider dynamically
+    if not provider:
+        provider = LLM_PROVIDER
+        if not os.getenv("LLM_PROVIDER"):
+            if GEMINI_API_KEY and not VILAO_API_KEY:
+                provider = "google"
+            else:
+                provider = "vilao"
 
     if provider == "google":
         if not GEMINI_API_KEY:
             raise LLMClientError("GEMINI_API_KEY is not configured in settings/environment.")
-        url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+        selected_model = model or GEMINI_MODEL or "gemini-2.0-flash"
+        # Use native Gemini API endpoint to support 2.5 models
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{selected_model}:generateContent?key={GEMINI_API_KEY}"
         headers = {
-            "Authorization": f"Bearer {GEMINI_API_KEY}",
             "Content-Type": "application/json",
         }
         payload = {
-            "model": GEMINI_MODEL or "gemini-2.0-flash",
-            "messages": [
+            "contents": [
                 {
-                    "role": "user",
-                    "content": prompt
+                    "parts": [
+                        {
+                            "text": prompt
+                        }
+                    ]
                 }
             ]
         }
@@ -156,7 +159,7 @@ async def generate_completion(prompt: str) -> str:
             "Content-Type": "application/json",
         }
         payload = {
-            "model": VILAO_MODEL or "claude-sonnet-5",
+            "model": model or VILAO_MODEL or "claude-sonnet-5",
             "messages": [
                 {
                     "role": "user",
@@ -167,19 +170,31 @@ async def generate_completion(prompt: str) -> str:
 
     timeout = _build_timeout()
 
-    async with httpx.AsyncClient(timeout=timeout) as client:
+    async with httpx.AsyncClient(timeout=timeout, verify=False) as client:
         try:
-            response = await client.post(url, headers=headers, json=payload)
+            if provider == "google":
+                # API key is already in the URL query parameters
+                response = await client.post(url, headers=headers, json=payload)
+            else:
+                response = await client.post(url, headers=headers, json=payload)
             response.raise_for_status()
             try:
                 j = response.json()
             except ValueError:
                 return response.text
+
+            # Parse native Google Gemini response
+            if provider == "google" and isinstance(j, dict):
+                if "candidates" in j and j["candidates"]:
+                    candidate = j["candidates"][0]
+                    if "content" in candidate and "parts" in candidate["content"]:
+                        parts = candidate["content"]["parts"]
+                        if parts and "text" in parts[0]:
+                            return parts[0]["text"]
+
             return _extract_text(j)
         except httpx.HTTPStatusError as exc:
             response_text = exc.response.text if hasattr(exc, "response") else ""
             raise LLMClientError(f"Failed to communicate with LLM gateway ({provider}): HTTP {exc.response.status_code} - {response_text}") from exc
         except httpx.HTTPError as exc:
-            # Exception wrapping: any transport-level failure surfaces as
-            # LLMClientError, never as a raw httpx exception, and is never retried.
             raise LLMClientError(f"Failed to communicate with LLM gateway ({provider}): {exc}") from exc

@@ -19,7 +19,11 @@ class DraftChapterError(Exception):
     """Raised when a Draft Chapter cannot be produced from the Final Prompt."""
 
 
-async def generate_draft_chapter(final_prompt: str) -> str:
+async def generate_draft_chapter(
+    final_prompt: str,
+    provider: str | None = None,
+    model: str | None = None,
+) -> str:
     """Generate a Draft Chapter from `final_prompt`.
 
     Calls the LLM Client exactly once. Any client failure is wrapped and
@@ -29,7 +33,10 @@ async def generate_draft_chapter(final_prompt: str) -> str:
     approved Retry Policy.
     """
     try:
-        completion = await generate_completion(final_prompt)
+        if provider is not None or model is not None:
+            completion = await generate_completion(final_prompt, provider, model)
+        else:
+            completion = await generate_completion(final_prompt)
     except LLMClientError as exc:
         raise DraftChapterError(f"LLM Client failed to generate a Draft Chapter: {exc}") from exc
 

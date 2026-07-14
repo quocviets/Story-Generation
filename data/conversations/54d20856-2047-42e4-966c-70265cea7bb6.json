@@ -1,0 +1,18 @@
+{
+  "id": "54d20856-2047-42e4-966c-70265cea7bb6",
+  "title": "rồi bây giờ chào bạn",
+  "created_at": "2026-07-14T15:13:50.633651",
+  "story_id": "Story_002",
+  "messages": [
+    {
+      "role": "user",
+      "content": "rồi bây giờ chào bạn",
+      "timestamp": "2026-07-14T15:13:50.633651"
+    },
+    {
+      "role": "assistant",
+      "content": "Dạ xin chào bạn! Rất vui được kết nối với bạn. \n\nHôm nay bạn cần mình hỗ trợ thông tin gì, hay chúng ta sẽ thảo luận về chủ đề nào thế? Bạn cứ tự nhiên chia sẻ nhé!",
+      "timestamp": "2026-07-14T15:14:07.026582"
+    }
+  ]
+}

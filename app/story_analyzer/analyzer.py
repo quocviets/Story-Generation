@@ -33,12 +33,16 @@ class StoryAnalyzer:
         self,
         generated_chapter: str,
         story_state: dict[str, Any],
+        provider: str | None = None,
+        model: str | None = None,
     ) -> dict[str, Any]:
         """Analyze raw chapter text and return a structured story update dict.
 
         Args:
             generated_chapter: The raw text of the generated chapter.
             story_state: The current canonical story state.
+            provider: Optional override for the LLM provider.
+            model: Optional override for the LLM model.
 
         Returns:
             A structured story_update dict.
@@ -61,12 +65,20 @@ class StoryAnalyzer:
         if self.llm_client is None:
             # Fallback to the project's default client function
             from app.writer.client import generate_completion
-            completion = await generate_completion(prompt)
+            if provider is not None or model is not None:
+                completion = await generate_completion(prompt, provider, model)
+            else:
+                completion = await generate_completion(prompt)
         elif hasattr(self.llm_client, "generate_completion"):
-            completion = await self.llm_client.generate_completion(prompt)
+            try:
+                completion = await self.llm_client.generate_completion(prompt, provider=provider, model=model)
+            except TypeError:
+                completion = await self.llm_client.generate_completion(prompt)
         else:
-            # If the injected object itself is the callable generator function
-            completion = await self.llm_client(prompt)
+            try:
+                completion = await self.llm_client(prompt, provider=provider, model=model)
+            except TypeError:
+                completion = await self.llm_client(prompt)
 
         # --- 4. Parse & Clean Response ---
         story_update = self._parse_response(completion)

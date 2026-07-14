@@ -1,23 +1,23 @@
 {
   "title": "Xuyên Không Tam Nhân Tổ",
   "description": "Thể loại xuyên không dã sử, thế giới tu chân cổ đại. Ba người bạn thân cùng bị tai nạn giao thông và xuyên không về một thế giới tu chân cổ đại dưới hình hài những đứa trẻ 5-6 tuổi.",
-  "current_chapter": 2,
+  "current_chapter": 3,
   "characters": {
     "char_001": {
       "name": "Nam chính",
-      "description": "Nam chính, tự đặt tên mới là Đường Thời. Đã ăn cháo cùng bà lão, nhớ lại ký ức tai nạn xe tải khiến cả ba người chết. Nhận ra thế giới này là thế giới tu chân sau khi thấy sinh vật bay lượn trên trời. Là người đưa ra quyết định chấp nhận số phận và cố gắng sống mạnh mẽ hơn, chủ động hỏi bà lão về lý do cấm đi về phía Đông."
+      "description": "Nam chính, tự đặt tên Đường Thời. Nhận ra bà lão già yếu, đi lại khập khiễng, cảm động trước sự tử tế vô điều kiện của bà. Quyết tâm sống tử tế và mạnh mẽ hơn để bảo vệ hai 'em gái'. Chủ động hỏi bà lão về mối liên hệ giữa nguy hiểm phía Đông và suối linh khí, được bà kể về Vong Hồn Lĩnh - nơi có thứ bí ẩn ngủ yên đã nuốt chửng cả đoàn tu sĩ 30 năm trước. Thoáng thấy một tia sáng đỏ lóe lên từ hướng Đông trong bóng tối, dấy lên linh cảm về mối liên hệ tương lai với ngọn núi đó."
     },
     "char_002": {
       "name": "Cô bé 1",
-      "description": "Cô bé tính tình nhanh nhẹn, tự đặt tên mới là Yên Nhi. Diễn kịch mất trí nhớ trước bà lão để che giấu thân phận xuyên không. Đã nhớ lại ký ức về tai nạn giao thông khiến cả ba chết, xác nhận bản thân đang xuyên không vào thế giới tu chân."
+      "description": "Yên Nhi, tính tình nhanh nhẹn, tự đặt tên mới. Chạy nhảy tinh nghịch trên đường đi nhưng bị bà lão nhắc nhở. Kinh ngạc trước suối Linh Khí lấp lánh. Khi nghe xác nhận thế giới có tu luyện, tay khẽ nắm chặt vạt áo dù vẻ mặt vẫn tỏ ra hồn nhiên - lộ ra sự lo lắng thật sự đang che giấu. Sau khi nghe chuyện Vong Hồn Lĩnh, nắm tay Tịnh tìm cảm giác an toàn."
     },
     "char_003": {
       "name": "Cô bé 2",
-      "description": "Cô bé tính tình trầm tĩnh, tự đặt tên mới là Tịnh. Thể hiện tư duy sâu sắc, thực tế, đã nghĩ đến việc tránh phạm húy và giữ kín thực lực về sau. Là người đầu tiên xác nhận ký ức về vụ tai nạn xe tải dẫn đến cái chết của cả ba."
+      "description": "Tịnh, tính tình trầm tĩnh, tự đặt tên mới. Quan sát kỹ lưỡng cảnh vật để ghi nhớ địa hình vùng đất mới. Là người thốt lên kinh ngạc đầu tiên khi thấy suối Linh Khí, xác nhận đây là bằng chứng thế giới có tu luyện. Chủ động hỏi bà lão cách phân biệt tu sĩ, thể hiện tư duy thực tế, muốn học cách tự bảo vệ bản thân trong thế giới mới."
     },
     "grandma": {
       "name": "Bà lão",
-      "description": "Bà lão đã nấu cháo cho ba đứa trẻ ăn, tin lời chúng nói mất trí nhớ và quyết định nhận nuôi cả ba, đặt tên mới cho chúng là Yên Nhi, Tịnh, Đường Thời. Cảnh báo nghiêm khắc ba đứa trẻ không được đi về phía Đông của thung lũng vì có thứ nguy hiểm, thái độ lo âu khi nhắc đến điều này."
+      "description": "Bà lão dẫn ba đứa trẻ đi xem suối Linh Khí (Linh Tuyền) - nguồn nước kỳ lạ giúp thung lũng trù phú. Dặn dò nghiêm khắc không được tắm hay nghịch nước suối, không xuống gần mép suối một mình, đặc biệt nguy hiểm vào ban đêm. Khi được Đường Thời hỏi thẳng, đã kể lại truyền thuyết về Vong Hồn Lĩnh phía Đông - nơi có thứ bí ẩn ngủ yên khiến cả đoàn tu sĩ đến trấn áp 30 năm trước một đi không trở lại. Hứa sẽ kể thêm về cảnh giới tu luyện trên đường về."
     }
   },
   "events": {
@@ -39,6 +39,42 @@
           ],
           "tone": "ấm áp, nhẹ nhàng, pha chút hài hước",
           "ending": "kết thúc mở gợi mở tương lai"
+        }
+      }
+    },
+    "EVT_002": {
+      "name": "Hành trình tiếp diễn",
+      "status": "completed",
+      "milestones": {
+        "MS_001": {
+          "goal": "Các nhân vật tiếp tục phiêu lưu và thích nghi tại thế giới tu chân. Ba lao canh bao ba dua tre va dat chung di xem bo suoi linh khi.",
+          "status": "pending",
+          "required_characters": [
+            "Nam chính"
+          ],
+          "required_locations": [
+            "Bên ngoài căn nhà gỗ"
+          ],
+          "tone": "nhẹ nhàng",
+          "ending": "tiếp tục hành trình"
+        }
+      }
+    },
+    "EVT_003": {
+      "name": "Hành trình tiếp diễn",
+      "status": "pending",
+      "milestones": {
+        "MS_001": {
+          "goal": "Các nhân vật tiếp tục phiêu lưu và thích nghi tại thế giới tu chân. ",
+          "status": "pending",
+          "required_characters": [
+            "Nam chính"
+          ],
+          "required_locations": [
+            "Bên ngoài căn nhà gỗ"
+          ],
+          "tone": "nhẹ nhàng",
+          "ending": "tiếp tục hành trình"
         }
       }
     }

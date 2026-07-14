@@ -32,6 +32,30 @@
             </button>
         </div>
 
+        <!-- Story selector in sidebar -->
+        <div class="sidebar-story-selector">
+            <div class="story-selector-header">
+                <label class="story-selector-label">📚 Tác phẩm</label>
+                <button id="btn-create-story" class="btn-create-story" title="Tạo truyện mới">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; width: 100%;">
+                <select id="select-story" class="story-dropdown" style="flex: 1;">
+                    <option value="">-- Chọn truyện --</option>
+                </select>
+                <button id="btn-delete-story" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--text-muted); background: var(--bg-tertiary); cursor: pointer; transition: all var(--transition-fast);" title="Xóa tác phẩm này">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
         <div class="sidebar-search">
             <input type="text" id="search-input" placeholder="Tìm hội thoại..." autocomplete="off">
         </div>
@@ -61,6 +85,36 @@
     </aside>
 
     <!-- ============================================================ -->
+    <!-- CREATE STORY MODAL                                            -->
+    <!-- ============================================================ -->
+    <div id="create-story-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">✨ Tạo truyện mới</h2>
+                <button id="btn-modal-close" class="btn-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="input-story-title">Tên truyện <span class="required">*</span></label>
+                    <input type="text" id="input-story-title" class="form-input" placeholder="Ví dụ: Xuyên Không Tam Nhân Tổ">
+                </div>
+                <div class="form-group">
+                    <label for="input-story-desc">Mô tả bối cảnh</label>
+                    <textarea id="input-story-desc" class="form-textarea" rows="3" placeholder="Mô tả ngắn gọn thế giới, bối cảnh câu chuyện..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="input-story-genre">Thể loại</label>
+                    <input type="text" id="input-story-genre" class="form-input" placeholder="Ví dụ: Xuyên không, Tu chân, Tiên hiệp...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-modal-cancel" class="btn-modal-secondary">Hủy</button>
+                <button id="btn-modal-create" class="btn-modal-primary">🚀 Tạo truyện</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
     <!-- MAIN CHAT AREA                                                -->
     <!-- ============================================================ -->
     <main id="main-area" class="main-area">
@@ -74,6 +128,17 @@
                 </svg>
             </button>
             <h1 id="chat-title" class="chat-title">New Chat</h1>
+            <div class="selectors-container">
+                <select id="select-provider" class="selector-dropdown" title="Select Provider">
+                    <!-- Populated dynamically -->
+                </select>
+                <select id="select-model" class="selector-dropdown" title="Select Model">
+                    <!-- Populated dynamically -->
+                </select>
+                <button id="btn-generate-chapter" class="btn-generate-chapter" title="Sinh Chương Truyện Mới">
+                    📖 Sinh Chương Mới
+                </button>
+            </div>
             <div class="header-badge" id="header-badge">
                 <span class="badge-dot"></span>
                 <span class="badge-text">—</span>
@@ -92,7 +157,10 @@
                     </svg>
                 </div>
                 <h2>Chào mừng đến với Story AI</h2>
-                <p>Hãy bắt đầu cuộc hội thoại với AI Engine để sáng tác truyện, thảo luận ý tưởng, hoặc bất cứ điều gì bạn muốn.</p>
+                <p id="welcome-subtitle">Hãy chọn một tác phẩm từ thanh bên trái hoặc tạo truyện mới để bắt đầu sáng tác.</p>
+                <div id="story-cards" class="story-cards">
+                    <!-- Story cards loaded dynamically -->
+                </div>
                 <div class="welcome-suggestions">
                     <button class="suggestion-chip" data-prompt="Hãy giúp tôi viết một câu chuyện xuyên không thú vị">
                         ✨ Viết truyện xuyên không
@@ -118,7 +186,7 @@
                     </svg>
                 </button>
             </div>
-            <p class="input-hint">Enter để gửi · Shift+Enter để xuống dòng</p>
+            <p class="input-hint">Enter để gửi · Shift+Enter để xuống dòng · 💡 Thảo luận ý tưởng sẽ được AI tham khảo khi sinh chương mới</p>
         </div>
     </main>
 
