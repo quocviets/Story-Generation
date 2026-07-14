@@ -3,3 +3,5 @@ sentence-transformers
 httpx
 psycopg[binary]
 pgvector
+fastapi
+uvicorn[standard]
