@@ -1,0 +1,5 @@
+chromadb
+sentence-transformers
+httpx
+psycopg[binary]
+pgvector

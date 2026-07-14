@@ -1,0 +1,46 @@
+{
+  "title": "Xuyên Không Tam Nhân Tổ",
+  "description": "Thể loại xuyên không dã sử, thế giới tu chân cổ đại. Ba người bạn thân cùng bị tai nạn giao thông và xuyên không về một thế giới tu chân cổ đại dưới hình hài những đứa trẻ 5-6 tuổi.",
+  "current_chapter": 2,
+  "characters": {
+    "char_001": {
+      "name": "Nam chính",
+      "description": "Nam chính, tự đặt tên mới là Đường Thời. Đã ăn cháo cùng bà lão, nhớ lại ký ức tai nạn xe tải khiến cả ba người chết. Nhận ra thế giới này là thế giới tu chân sau khi thấy sinh vật bay lượn trên trời. Là người đưa ra quyết định chấp nhận số phận và cố gắng sống mạnh mẽ hơn, chủ động hỏi bà lão về lý do cấm đi về phía Đông."
+    },
+    "char_002": {
+      "name": "Cô bé 1",
+      "description": "Cô bé tính tình nhanh nhẹn, tự đặt tên mới là Yên Nhi. Diễn kịch mất trí nhớ trước bà lão để che giấu thân phận xuyên không. Đã nhớ lại ký ức về tai nạn giao thông khiến cả ba chết, xác nhận bản thân đang xuyên không vào thế giới tu chân."
+    },
+    "char_003": {
+      "name": "Cô bé 2",
+      "description": "Cô bé tính tình trầm tĩnh, tự đặt tên mới là Tịnh. Thể hiện tư duy sâu sắc, thực tế, đã nghĩ đến việc tránh phạm húy và giữ kín thực lực về sau. Là người đầu tiên xác nhận ký ức về vụ tai nạn xe tải dẫn đến cái chết của cả ba."
+    },
+    "grandma": {
+      "name": "Bà lão",
+      "description": "Bà lão đã nấu cháo cho ba đứa trẻ ăn, tin lời chúng nói mất trí nhớ và quyết định nhận nuôi cả ba, đặt tên mới cho chúng là Yên Nhi, Tịnh, Đường Thời. Cảnh báo nghiêm khắc ba đứa trẻ không được đi về phía Đông của thung lũng vì có thứ nguy hiểm, thái độ lo âu khi nhắc đến điều này."
+    }
+  },
+  "events": {
+    "EVT_001": {
+      "name": "Thích nghi cuộc sống mới",
+      "status": "completed",
+      "milestones": {
+        "MS_001": {
+          "goal": "Ăn cháo xong, cả ba đứa trẻ thảo luận và đặt tên mới phù hợp ở thế giới tu chân này để bắt đầu hành trình mới.",
+          "status": "pending",
+          "required_characters": [
+            "Nam chính",
+            "Cô bé 1",
+            "Cô bé 2",
+            "Bà lão"
+          ],
+          "required_locations": [
+            "Nhà gỗ đơn sơ"
+          ],
+          "tone": "ấm áp, nhẹ nhàng, pha chút hài hước",
+          "ending": "kết thúc mở gợi mở tương lai"
+        }
+      }
+    }
+  }
+}

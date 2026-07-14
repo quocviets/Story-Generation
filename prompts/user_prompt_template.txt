@@ -1,0 +1,25 @@
+=========================
+THÔNG TIN TRUYỆN
+=========================
+Tên truyện: $story_title
+Chủ đề/Mô tả thế giới: $story_description
+
+=========================
+DANH SÁCH NHÂN VẬT
+=========================
+$characters_section
+
+=========================
+BỐI CẢNH & THÔNG TIN BỔ SUNG (RAG CONTEXT)
+=========================
+$rag_section
+
+=========================
+KẾ HOẠCH CHƯƠNG TRUYỆN (PLANNING)
+=========================
+$planning_section
+
+=========================
+YÊU CẦU CỦA NGƯỜI DÙNG (USER REQUEST)
+=========================
+$user_request

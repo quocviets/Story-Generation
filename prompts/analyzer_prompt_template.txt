@@ -1,0 +1,30 @@
+Bạn là trợ lý AI phân tích truyện chuyên nghiệp. Hãy đọc chương truyện vừa được sinh và trạng thái hiện tại của truyện để trích xuất các thay đổi trạng thái dưới dạng JSON.
+
+Trạng thái hiện tại của truyện:
+$story_state
+
+Nội dung chương truyện mới:
+$generated_chapter
+
+Nhiệm vụ của bạn:
+Phân tích chương truyện mới và xuất ra đúng cấu trúc JSON sau đây (không kèm văn bản nào khác ngoài JSON):
+{
+    "characters": {
+        "char_id": {
+            "description": "Cập nhật mô tả trạng thái mới của nhân vật dựa trên chương này"
+        }
+    },
+    "events": {
+        "event_id": {
+            "status": "completed hoặc pending"
+        }
+    },
+    "metadata": {
+        "current_chapter": $next_chapter_num
+    }
+}
+
+Chú ý:
+1. Chỉ đưa vào các nhân vật/sự kiện thực sự có cập nhật hoặc thay đổi trong chương này.
+2. `char_id` và `event_id` phải khớp chính xác với ID có sẵn trong trạng thái hiện tại của truyện.
+3. Không bịa ra các ID mới.
